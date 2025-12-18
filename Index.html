@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#E76F93" />
+  <title>Creative Studio — Équipe</title>
+  <meta name="description" content="Creative Studio : équipe, avancement et support." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Décor -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__blob bg__blob--rose"></div>
+    <div class="bg__blob bg__blob--vert"></div>
+    <div class="bg__grid"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav container glass" aria-label="Navigation principale">
+      <a class="brand" href="#hero" aria-label="Creative Studio, aller au début">
+  <img src="Logo.png" alt="Logo Los Olvidados" class="brand__logo" width="72" height="72" />
+  <span class="brand__text">Los Olvidados</span>
+</a>
+
+
+      <button class="nav__toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Ouvrir le menu">☰</button>
+
+      <ul id="nav-links" class="nav__links">
+        <li><a href="#hero">Accueil</a></li>
+        <li><a href="#team">Équipe</a></li>
+        <li><a href="#updates">Avancement</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="theme__toggle" aria-label="Basculer le thème" aria-pressed="false" title="Basculer le thème"></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main id="main" class="main">
+    <!-- HERO -->
+    <section id="hero" class="hero container">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          Découvrez notre <span class="text-gradient">équipe</span>, ainsi que son <span class="u-underline-accent">avancement</span>.
+        </h1>
+        <p class="hero__lead">W équipe, W site, juste swipe up pour voir l'équipe</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#team">Découvrir l’équipe</a>
+          <a class="btn btn--ghost" href="#updates">Voir l’avancement</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section container frame">
+      <header class="section__head">
+        <div class="section__title-wrap">
+          <span class="icon-chip" aria-hidden="true">✨</span>
+          <h2 class="section__title">Notre équipe</h2>
+        </div>
+        <span class="title-underline" aria-hidden="true"></span>
+        <p class="section__desc">6 goats dans le bon : Support & Doc, Infra/Ops & Déploiement, Marketing/Dev, Chef de projet.</p>
+      </header>
+      <div class="team-grid"></div>
+    </section>
+
+    <!-- UPDATES -->
+    <section id="updates" class="section container frame">
+      <header class="section__head">
+        <div class="section__title-wrap">
+          <span class="icon-chip" aria-hidden="true">🧭</span>
+          <h2 class="section__title">Avancement de l’équipe</h2>
+        </div>
+        <span class="title-underline" aria-hidden="true"></span>
+        <p class="section__desc">Derniers points : livraisons, blocages, focus en cours.</p>
+      </header>
+
+      <div class="updates-controls" aria-label="Filtres d’état">
+        <button class="ubtn ubtn--active" data-filter="tous">Tout</button>
+        <button class="ubtn" data-filter="en-cours">En cours</button>
+        <button class="ubtn" data-filter="bloque">Bloqué</button>
+        <button class="ubtn" data-filter="livre">Livré</button>
+      </div>
+
+      <div class="updates"></div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="section container frame">
+      <div class="cta glass gborder">
+        <div class="cta__body">
+          <h3 class="cta__title">Besoin d’un coup de main ?</h3>
+          <p class="cta__desc">Notre support répond en plus de 24h ouvrées.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="ticket.html">Ouvrir un ticket</a>
+          <a class="btn btn--ghost" href="#">Consulter la FAQ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Los Olvados. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- Modal membre -->
+  <div id="memberModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__sheet glass gborder" role="document" aria-labelledby="memberName">
+      <button class="modal__close" aria-label="Fermer" title="Fermer (Échap)" data-close>✕</button>
+
+      <div class="modal__header">
+        <img id="memberAvatar" class="modal__avatar" alt="" width="96" height="96" decoding="async" />
+        <div class="modal__id">
+          <h3 id="memberName" class="modal__name"></h3>
+          <p id="memberRole" class="modal__role"></p>
+        </div>
+      </div>
+
+      <p id="memberBio" class="modal__bio"></p>
+
+      <div class="modal__grid">
+        <section>
+          <h4 class="modal__subtitle">Parcours</h4>
+          <ol id="memberCareer" class="timeline"></ol>
+        </section>
+
+        <section>
+          <h4 class="modal__subtitle">Compétences</h4>
+          <ul id="memberSkills" class="chip-list"></ul>
+
+          <h4 class="modal__subtitle u-mt-1">Contacts</h4>
+          <div id="memberLinks" class="link-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

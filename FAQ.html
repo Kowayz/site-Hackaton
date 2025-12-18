@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Creative Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Décor -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__blob bg__blob--rose"></div>
+    <div class="bg__blob bg__blob--vert"></div>
+    <div class="bg__grid"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav container glass" aria-label="Navigation principale">
+      <a class="brand" href="Index.html">
+        <img src="Logo.png" alt="Logo Los Olvidados" class="brand__logo" width="32" height="32" />
+        <span class="brand__text">Los Olvidados</span>
+      </a>
+      <button class="nav__toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Ouvrir le menu">☰</button>
+      <ul id="nav-links" class="nav__links">
+        <li><a href="Index.html">Accueil</a></li>
+        <li><a href="FAQ.html" class="active">FAQ</a></li>
+        <li><a href="Ticket.html">Ticket</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="theme__toggle" aria-label="Basculer le thème" aria-pressed="false" title="Basculer le thème">🌙</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenu -->
+  <main class="main container section frame">
+    <header class="section__head">
+      <div class="section__title-wrap">
+        <span class="icon-chip" aria-hidden="true">❓</span>
+        <h2 class="section__title">Foire aux Questions</h2>
+      </div>
+      <span class="title-underline" aria-hidden="true"></span>
+      <p class="section__desc">Les réponses aux questions les plus courantes de nos utilisateurs.</p>
+    </header>
+
+    <div class="faq">
+      <article class="member glass gborder faq-item">
+        <h3>💡 Comment contacter le support ?</h3>
+        <p>Vous pouvez <a href="Ticket.html">ouvrir un ticket</a> ou nous écrire à <strong>support@studio.tld</strong>.</p>
+      </article>
+      <article class="member glass gborder faq-item">
+        <h3>🕒 Quels sont vos délais de réponse ?</h3>
+        <p>Nous répondons en moyenne sous 24h ouvrées.</p>
+      </article>
+      <article class="member glass gborder faq-item">
+        <h3>🔐 Mes données sont-elles sécurisées ?</h3>
+        <p>Oui, nous appliquons le chiffrement et les bonnes pratiques de sécurité.</p>
+      </article>
+    </div>
+
+    <a class="btn btn--ghost" href="Index.html">⬅ Retour à l'accueil</a>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Creative Studio. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script>
+    document.querySelectorAll('.faq-item h3').forEach(h => {
+      h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+    });
+  </script>
+
+  <style>
+    .faq-item { cursor: pointer; transition: transform .2s; padding: 1rem; }
+    .faq-item:hover { transform: translateY(-2px); }
+    .faq-item p { display: none; margin-top: .4rem; }
+    .faq-item.open p { display: block; animation: fade .3s ease-in; }
+    @keyframes fade { from{opacity:0} to{opacity:1} }
+  </style>
+</body>
+</html>
